@@ -1,0 +1,645 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    /* Your Light Gradient */
+    background: linear-gradient(120deg, #fcfcfc 0%, #8fd3f4 100%);
+    min-height: 100vh;
+}
+
+/* --- HEADER STYLES --- */
+.glass-header {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 1200px;
+    
+    /* REMOVED height: 50px; (Let padding define the height to prevent cutting off text) */
+    
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px 10px 25px; /* Slightly reduced top/bottom padding for a slim look */
+    
+    z-index: 1000;
+    background: rgba(255, 253, 253, 0.25); /* Slightly more visible on light bg */
+    backdrop-filter: blur(15px); 
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.8); /* Whiter border for contrast */
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+    border-radius: 55px; /* Your pill shape */
+}
+
+/* --- NAVIGATION LINKS --- */
+.nav-left {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #333; /* Dark Grey for better contrast on light bg */
+    font-weight: 600;
+    font-size: 16px;
+    position: relative;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: #333;
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* --- BUTTONS --- */
+.btn-talk {
+    text-decoration: none;
+    background-color: black;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn-talk:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transform: scale(1.05);
+}
+
+/* --- HERO SECTION (This aligns everything to the center) --- */
+.hero-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Vertical Center */
+    align-items: center;     /* Horizontal Center */
+    text-align: center;      /* Center text lines */
+    min-height: 100vh;       /* Full screen height */
+    
+    padding: 100px 20px 0 20px; /* Top padding clears the header */
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero-content h3 {
+    font-size: 1.5rem;
+    color: #555; /* Dark Grey */
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero-content h1 {
+    font-size: 3.3rem; /* Large Title */
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: black; /* Black text for light background */
+    line-height: 1.1;
+}
+
+.hero-content h2 {
+    font-size: 2rem;
+    color: #444;
+    margin-bottom: 25px;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 40px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* --- ABOUT SECTION STYLES --- */
+.about-section {
+    padding: 100px 10%; /* Matches Hero padding */
+    min-height: 60vh;   /* Takes up decent space but not necessarily full screen */
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.3); /* Subtle glass background to separate sections */
+    border-top: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.about-container {
+    max-width: 900px;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    color: #000;
+    position: relative;
+    display: inline-block;
+}
+
+/* Underline Effect for Heading */
+.section-title::after {
+    content: '';
+    display: block;
+    width: 50%;
+    height: 4px;
+    background: black;
+    margin-top: 5px;
+    border-radius: 2px;
+}
+
+.about-text p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #444;
+    font-weight: 400;
+    text-align: justify; /* Looks cleaner for long paragraphs */
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 768px) {
+    .glass-header {
+        width: 95%;
+        padding: 10px 15px;
+    }
+    
+    .nav-left {
+        display: none; /* In a real project, you'd want a hamburger menu here */
+    }
+
+    .hero-section, .about-section {
+        padding: 100px 20px;
+        align-items: center; /* Center everything on mobile */
+        text-align: center;
+    }
+
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .about-text p {
+        text-align: left;
+    }
+}
+/* --- PROJECTS SECTION --- */
+.projects-section {
+    padding: 100px 10%;        /* Matches About Section padding */
+    background: linear-gradient(120deg, #fcfcfc 0%, #8fd3f4 100%);/* Matches About Section color (White) */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-top: 1px solid rgba(0,0,0,0.05); /* Subtle separator line */
+}
+
+.projects-container {
+    width: 100%;
+    max-width: 1100px;
+    display: flex;
+    flex-direction: column;
+    gap: 60px; /* Increased gap for better separation between projects */
+}
+
+/* --- ROW LAYOUTS --- */
+.project-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch; /* Aligns tops of cards */
+    gap: 40px;
+}
+
+/* The Magic Class to Flip the Second Project */
+.reverse-layout {
+    flex-direction: row-reverse; 
+}
+
+/* --- CARD STYLES --- */
+.card {
+    background: #f9f9f9; /* Light grey cards to stand out against white bg */
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+    flex: 1;              /* CRITICAL: Ensures they share 50/50 width */
+    display: flex;        /* Makes the card itself a flex container */
+    flex-direction: column; /* Stacks content vertically */
+    
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(0,0,0,0.05);
+    position: relative;
+    text-align: left;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+}
+
+/* Problem Card Text */
+.problem-card h3 {
+    font-size: 0.9rem;
+    color: #000000; /* Black Header as requested */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    font-weight: 800;
+}
+
+.problem-card h4 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: #333;
+    font-weight: 600;
+}
+
+/* Solution Card Text */
+.solution-card h3 {
+    font-size: 0.9rem;
+    color: #2a9d8f; /* Green for Solution */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+
+/* Tech Stack Pills */
+.tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.tech-stack span {
+    background: #e9ecef;
+    color: #495057;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* Key Takeaway Box */
+.key-takeaway {
+    background-color: #fff3cd; /* Light yellow background */
+    border-left: 4px solid #ffc107; /* Yellow accent line */
+    padding: 15px;
+    font-size: 0.9rem;
+    color: #664d03;
+    border-radius: 5px;
+    line-height: 1.5;
+}
+
+/* Date Badge */
+.date-badge {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    background-color: #333;
+    color: #fff;
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 768px) {
+    .project-row, 
+    .reverse-layout {
+        flex-direction: column; /* Always stack vertically on phone */
+        gap: 20px;
+    }
+
+    /* On mobile, we want Problem 1st, Solution 2nd. 
+       Since HTML is Problem -> Solution, this happens naturally.
+       The row-reverse in CSS only affects Desktop. */
+    
+    .date-badge {
+        position: relative; /* Move date inside the flow on mobile */
+        top: 0;
+        right: 0;
+        display: inline-block;
+        margin-bottom: 10px;
+    }
+}
+.problem-card {
+    flex: 0 0 300px;        /* Fixes the width to 300px */
+    height: 300px;          /* Fixes the height to 300px -> Creates a PERFECT SQUARE */
+    
+    /* Center the text inside the square */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+    align-items: center;
+    text-align: center;
+}
+
+/* 2. THE RECTANGLE SOLUTION CARD */
+.solution-card {
+    flex: 1;                /* Takes up all the remaining space (The Rectangle) */
+    min-height: 300px;      /* Ensures it is at least as tall as the square */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 900px) {
+    /* On tablets and phones, stop forcing the square shape so text doesn't overflow */
+    .problem-card {
+        flex: 1;
+        height: auto;       /* Let it grow naturally */
+        aspect-ratio: auto;
+        padding: 40px;
+    }
+    
+    .project-row, 
+    .reverse-layout {
+        flex-direction: column; 
+    }
+}
+/* --- SHARED SECTION TITLE (Applies to About & Projects) --- */
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    color: #000;
+    position: relative;
+    display: inline-block; /* Keeps the container tight to the text */
+}
+
+/* The Underline Effect */
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;       /* Width of the underline */
+    height: 4px;       /* Thickness */
+    background: black;
+    margin-top: 10px;  /* Space between text and line */
+    
+    /* Alignment */
+    margin-left: 0;    /* Forces it to start from the left */
+    border-radius: 2px;
+}
+/* --- ACHIEVEMENTS SECTION --- */
+.achievements-section {
+    padding: 100px 10%;
+    
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;   /* Left alignment */
+}
+
+.achievements-container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;                 /* Space between each achievement */
+    max-width: 800px;
+}
+
+/* Individual Achievement Styling */
+.achievement-item {
+    border-left: 4px solid black; /* Creates a clean accent line on the left */
+    padding-left: 20px;           /* Space between line and text */
+    transition: transform 0.3s ease;
+}
+
+.achievement-item:hover {
+    transform: translateX(10px);  /* Subtle slide effect on hover */
+    border-left-color: #555;      /* Line changes color on hover */
+}
+
+.achievement-item h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #000;
+}
+
+.achievement-item p {
+    font-size: 1.1rem;
+    color: #555;
+    line-height: 1.6;
+}
+
+/* Mobile Tweak */
+@media (max-width: 768px) {
+    .achievements-section {
+        padding: 60px 20px;
+    }
+    
+    .achievement-item h3 {
+        font-size: 1.1rem;
+    }
+}
+/* --- CERTIFICATES SECTION --- */
+.certificates-section {
+    padding: 100px 10%;
+    
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.certificates-container {
+    display: flex;
+    justify-content: space-between; /* Spreads cards out evenly */
+    gap: 20px;                      /* Space between cards */
+    width: 100%;
+}
+
+/* Card Styling */
+.cert-card {
+    background: #f9f9f9;            /* Light grey background */
+    flex: 1;                        /* Makes all 3 cards equal width */
+    padding: 30px 25px;
+    border-radius: 15px;
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    
+    /* Center content inside the card */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: relative;
+}
+
+.cert-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    background: #fff;               /* Card turns white on hover */
+    border-color: #ddd;
+}
+
+/* Icon Style */
+.cert-icon {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    background: #fff;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* Text Styling */
+.cert-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 5px;
+    line-height: 1.4;
+}
+
+.cert-card h4 {
+    font-size: 0.95rem;
+    color: #555;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.cert-date {
+    font-size: 0.85rem;
+    color: #888;
+    background: #eee;
+    padding: 4px 10px;
+    border-radius: 10px;
+    font-weight: 600;
+    align-self: flex-start; /* Keeps the date tag to the left */
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 768px) {
+    .certificates-container {
+        flex-direction: column; /* Stack vertically on phones */
+    }
+    
+    .cert-card {
+        width: 100%;
+    }
+}
+/* --- FOOTER SECTION --- */
+.main-footer {
+         /* Black background for contrast */
+    color: #000000;                /* White text */
+    padding: 60px 10%;
+    margin-top: 50px;           /* Separation from content */
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    max-width: 1200px;
+    margin: 0 auto;             /* Centers content if screen is ultra-wide */
+}
+
+/* HEADINGS */
+.main-footer h3 {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+/* LEFT SIDE (Navigation) */
+.footer-nav {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-nav li {
+    margin-bottom: 12px;
+}
+
+.footer-nav a {
+    text-decoration: none;
+    color: #aaa;                /* Light grey for links */
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+.footer-nav a:hover {
+    color: #fff;                /* White on hover */
+    padding-left: 5px;          /* Small shift effect */
+}
+
+/* RIGHT SIDE (Socials) */
+.footer-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;      /* Aligns content to the right */
+    text-align: right;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+/* Icon Circles */
+.social-link {
+    width: 45px;
+    height: 45px;
+    background-color: #222;     /* Dark grey circle */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    color: #fff;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+}
+
+.social-link:hover {
+    background-color: #fff;     /* White circle on hover */
+    color: #000;                /* Black icon on hover */
+    transform: translateY(-3px);
+}
+
+.copyright {
+    font-size: 0.8rem;
+    color: #555;
+    margin-top: 10px;
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        gap: 40px;
+        align-items: center;    /* Center align everything */
+        text-align: center;
+    }
+
+    .footer-right {
+        align-items: center;    /* Center align right section */
+        text-align: center;
+    }
+}

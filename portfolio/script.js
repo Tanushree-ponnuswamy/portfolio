@@ -46,6 +46,7 @@
     let centerReady = false;
     centerImg.onload = () => { centerReady = true; };
     centerImg.src = 'frames/center.webp';
+    if (centerImg.complete && centerImg.naturalWidth > 0) centerReady = true;
 
     for (let i = 0; i < FRAME_COUNT; i++) {
         const img = new Image();

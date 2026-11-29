@@ -89,10 +89,10 @@ server.listen(PORT, '0.0.0.0', () => {
     // Automatically open browser for local development (not on Render / CI)
     if (!process.env.RENDER && !process.env.CI) {
         const startCmd = process.platform === 'win32'
-            ? `start "" "${url}"`
+            ? `start ${url}`
             : process.platform === 'darwin'
-            ? `open "${url}"`
-            : `xdg-open "${url}"`;
+            ? `open ${url}`
+            : `xdg-open ${url}`;
         exec(startCmd, () => {});
     }
 });

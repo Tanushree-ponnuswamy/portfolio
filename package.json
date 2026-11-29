@@ -4,9 +4,7 @@
   "description": "Tanushree P — 3D Award-Winning Luxury Portfolio",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js",
-    "serve": "node server.js"
+    "start": "node server.js"
   },
   "keywords": [
     "portfolio",

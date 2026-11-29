@@ -3,6 +3,18 @@ const fs = require('fs');
 const path = require('path');
 const { exec } = require('child_process');
 
+// Load .env file if present (zero external dependencies)
+['.env', path.join(__dirname, '.env'), path.join(__dirname, 'portfolio', '.env')].forEach(p => {
+    if (fs.existsSync(p)) {
+        fs.readFileSync(p, 'utf8').split('\n').forEach(line => {
+            const match = line.trim().match(/^([^#=]+)=(.*)$/);
+            if (match && !process.env[match[1].trim()]) {
+                process.env[match[1].trim()] = match[2].trim();
+            }
+        });
+    }
+});
+
 const PORT = process.env.PORT || 10000;
 // Support running either from root or from inside the portfolio folder
 const ROOT = fs.existsSync(path.join(__dirname, 'portfolio', 'index.html'))

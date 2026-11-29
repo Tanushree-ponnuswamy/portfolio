@@ -1,9 +1,12 @@
 # 🌟 Tanushree P — Luxury 3D Interactive Portfolio
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-portfolio--6kkr.onrender.com-46E3B7?style=for-the-badge&logo=render&logoColor=white)](https://portfolio-6kkr.onrender.com)
 [![GSAP 3](https://img.shields.io/badge/Animation-GSAP%203D-88CE02?style=for-the-badge&logo=greensock&logoColor=white)](https://greensock.com/gsap/)
 [![HTML5 & Canvas](https://img.shields.io/badge/Canvas-60%20FPS%20Zero--Ghosting-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API)
 [![Node.js](https://img.shields.io/badge/Server-Node.js%20Zero--Dep-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
+
+> 🚀 **Live Deployment URL:** [https://portfolio-6kkr.onrender.com](https://portfolio-6kkr.onrender.com)
 
 An award-winning, luxury developer portfolio featuring real-time **60 FPS zero-ghosting WebP cursor-tracking character animation**, **3D back-to-front zoom tunnel page transitions** powered by GSAP, an **ultra-glossy liquid glass capsule navbar**, and **bespoke architectural layouts** across all 8 portfolio sections.
 

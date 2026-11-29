@@ -142,7 +142,7 @@ portfolio/
 - **Institution:** Bannari Amman Institute of Technology, Sathyamangalam, Tamil Nadu
 - **Location:** Sathyamangalam, Tamil Nadu, India
 - **Email:** [tanushreeponnuswamy2007@gmail.com](mailto:tanushreeponnuswamy2007@gmail.com)
-- **LinkedIn:** [linkedin.com/in/tanushree-ponnuswamy](https://www.linkedin.com/in/tanushree-ponnuswamy)
+- **LinkedIn:** [linkedin.com/in/tanushree-ponnuswamy](https://www.linkedin.com/in/tanushree-ponnuswamy/)
 - **GitHub:** [github.com/Tanushree-ponnuswamy](https://github.com/Tanushree-ponnuswamy)
 
 ---

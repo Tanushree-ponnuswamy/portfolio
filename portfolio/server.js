@@ -1,6 +1,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const { exec } = require('child_process');
 
 const PORT = process.env.PORT || 10000;
 // Support running either from root or from inside the portfolio folder
@@ -75,6 +76,23 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, '0.0.0.0', () => {
-    console.log(`Server running on port ${PORT}`);
-    console.log(`Serving static files from: ${ROOT}`);
+    const url = `http://localhost:${PORT}`;
+    console.log('\n============================================================');
+    console.log('  🌟 TANUSHREE PORTFOLIO — SERVER IS RUNNING!');
+    console.log(`  👉 Local URL:   ${url}`);
+    console.log(`  👉 Network URL: http://127.0.0.1:${PORT}`);
+    console.log(`  📂 Serving from: ${ROOT}`);
+    console.log('  ℹ️  Keep this terminal window open while viewing.');
+    console.log('  Press Ctrl + C to stop the server.');
+    console.log('============================================================\n');
+
+    // Automatically open browser for local development (not on Render / CI)
+    if (!process.env.RENDER && !process.env.CI) {
+        const startCmd = process.platform === 'win32'
+            ? `start "" "${url}"`
+            : process.platform === 'darwin'
+            ? `open "${url}"`
+            : `xdg-open "${url}"`;
+        exec(startCmd, () => {});
+    }
 });

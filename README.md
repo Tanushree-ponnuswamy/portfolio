@@ -4,16 +4,80 @@
 [![GSAP 3](https://img.shields.io/badge/Animation-GSAP%203D-88CE02?style=for-the-badge&logo=greensock&logoColor=white)](https://greensock.com/gsap/)
 [![HTML5 & Canvas](https://img.shields.io/badge/Canvas-60%20FPS%20Zero--Ghosting-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API)
 [![Node.js](https://img.shields.io/badge/Server-Node.js%20Zero--Dep-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
-An award-winning, luxury developer portfolio featuring real-time **60 FPS zero-ghosting WebP cursor-tracking character animation**, **3D back-to-front zoom tunnel page transitions** powered by GSAP, an **ultra-glossy liquid glass capsule navbar**, and **bespoke architectural layouts** for every section.
+An award-winning, luxury developer portfolio featuring real-time **60 FPS zero-ghosting WebP cursor-tracking character animation**, **3D back-to-front zoom tunnel page transitions** powered by GSAP, an **ultra-glossy liquid glass capsule navbar**, and **bespoke architectural layouts** across all 8 portfolio sections.
+
+---
+
+## ⚡ Quick Start / Run Commands
+
+Choose any of the simple options below to run the portfolio locally:
+
+### Option 1: Node.js (Recommended)
+No external dependencies required! Runs directly using the built-in Node.js HTTP server:
+```bash
+# 1. Clone the repository (if not already cloned)
+git clone https://github.com/Tanushree-ponnuswamy/portfolio.git
+cd portfolio
+
+# 2. Start the local server
+npm start
+```
+> 🌐 **Open in browser:** [http://localhost:10000](http://localhost:10000)
+
+---
+
+### Option 2: Python HTTP Server
+If you prefer Python:
+```bash
+python -m http.server 5500 --directory portfolio
+```
+> 🌐 **Open in browser:** [http://localhost:5500](http://localhost:5500)
+
+---
+
+### Option 3: VS Code Live Server / Static File
+Simply open the `portfolio/index.html` file in VS Code, right-click and select **"Open with Live Server"**, or double-click `portfolio/index.html` to open it in any modern web browser.
+
+---
+
+## 🚀 Deploying to Render (Cloud Hosting)
+
+This project is pre-configured for **1-click zero-config deployment on Render**.
+
+### Method 1: Web Service (Recommended)
+1. Log in to [dashboard.render.com](https://dashboard.render.com/).
+2. Click **New +** &rarr; **Web Service**.
+3. Connect your repository: `https://github.com/Tanushree-ponnuswamy/portfolio`.
+4. Configure settings:
+   | Setting | Value |
+   | :--- | :--- |
+   | **Name** | `tanushree-portfolio` |
+   | **Runtime / Environment** | `Node` |
+   | **Build Command** | *(Leave blank / empty)* |
+   | **Start Command** | `npm start` (or `node server.js`) |
+   | **Instance Type** | Free |
+5. Click **Deploy Web Service**. Your portfolio will be live at `https://<your-service-name>.onrender.com`!
+
+### Method 2: Static Site (Free Global CDN)
+1. Click **New +** &rarr; **Static Site**.
+2. Connect your repository: `https://github.com/Tanushree-ponnuswamy/portfolio`.
+3. Configure settings:
+   | Setting | Value |
+   | :--- | :--- |
+   | **Name** | `tanushree-portfolio` |
+   | **Build Command** | *(Leave blank / empty)* |
+   | **Publish Directory** | `portfolio` |
+4. Click **Create Static Site**.
 
 ---
 
 ## ✨ Features & Architecture
 
 ### 1. 🎭 60 FPS Cursor-Tracking Character Hero
-- **Zero In-Browser Seeking Lag**: Pre-extracted 64 high-quality WebP circular trajectory frames (`00.webp`–`63.webp`) plus a neutral pose (`center.webp`) mapped with OpenCV.
-- **Shortest-Path Angular Lerp**: `lerpAngle` with factor `0.26` tracks cursor angle (`atan2(dy, dx)`) in ~35ms with zero ghosting.
+- **Zero In-Browser Seeking Lag**: Pre-extracted 64 high-fidelity WebP circular trajectory frames (`00.webp`–`63.webp`) plus a neutral forward-facing pose (`center.webp`) mapped with OpenCV.
+- **Shortest-Path Angular Lerp**: `lerpAngle` with factor `0.26` tracks cursor angle (`atan2(dy, dx)`) in ~35ms with zero ghosting or pixel tearing.
 - **Eye Contact Deadzone**: Automatically engages `center.webp` when the cursor enters a 12% screen radius around the face for direct eye contact.
 - **Seamless Warm Background**: Perfectly matched `#E2DED8` canvas and page background.
 - **Magnetic Dual Cursor**: Custom precision dot with a smooth trailing aura ring.
@@ -29,9 +93,9 @@ An award-winning, luxury developer portfolio featuring real-time **60 FPS zero-g
 ### 3. 💎 Ultra-Glossy Liquid Glass Capsule Navbar
 - Specular gradient background with `backdrop-filter: blur(28px) saturate(190%)`.
 - Dynamic active pill capsule tracking all 8 sections:
-  `[HOME]` &bull; `[ABOUT]` &bull; `[EXPERIENCE]` &bull; `[PROJECTS]` &bull; `[SKILLS]` &bull; `[ACHIEVEMENTS]` &bull; `[CERTIFICATES]` &bull; `[CONTACT]`.
+  `[Home]` &bull; `[About]` &bull; `[Experience]` &bull; `[Projects]` &bull; `[Skills]` &bull; `[Achievements]` &bull; `[Certificates]` &bull; `[Contact]`.
 
-### 4. 📐 Bespoke Section Layouts (No Generic Cards)
+### 4. 📐 Bespoke Section Layouts (No Generic Uniform Cards)
 - **About Me**: Personal manifesto quote, bold academic statistic ribbon (`8.57 CGPA`, `92% HSC`, `94.2% SSLC`), and vertical education timeline.
 - **Experience**: Executive Spotlight Studio highlighting **L&T Construction PT&D — TenderIQ** AI document engine with RAG architecture.
 - **Projects**: Magazine-style interactive catalog across 8 projects with category chips, descriptions, and directional indicators.
@@ -77,51 +141,6 @@ portfolio/
 
 ---
 
-## 💻 Local Development
-
-### Option 1: Using Node.js (Recommended)
-```bash
-# Clone the repository
-git clone https://github.com/Tanushree-ponnuswamy/portfolio.git
-cd portfolio
-
-# Run the server
-npm start
-# Server will start on http://localhost:10000
-```
-
-### Option 2: Using Python
-```bash
-python -m http.server 5500 --directory portfolio
-# Open http://localhost:5500 in your browser
-```
-
----
-
-## 🚀 Deploying to Render
-
-This project is pre-configured for **1-click deployment on Render**.
-
-### Method 1: Web Service (Recommended)
-1. Log in to [Render Dashboard](https://dashboard.render.com/).
-2. Click **New +** &rarr; **Web Service**.
-3. Select your repository: `Tanushree-ponnuswamy/portfolio`.
-4. Configure:
-   - **Environment**: `Node`
-   - **Build Command**: *(leave blank)*
-   - **Start Command**: `npm start`
-5. Click **Deploy Web Service**.
-
-### Method 2: Static Site (Free Global CDN)
-1. Click **New +** &rarr; **Static Site**.
-2. Select your repository: `Tanushree-ponnuswamy/portfolio`.
-3. Configure:
-   - **Build Command**: *(leave blank)*
-   - **Publish Directory**: `portfolio`
-4. Click **Create Static Site**.
-
----
-
 ## 📬 Contact & Connect
 
 - **Name:** Tanushree P
@@ -129,7 +148,7 @@ This project is pre-configured for **1-click deployment on Render**.
 - **Degree:** B.Tech Computer Science and Engineering (2024 – 2028)
 - **Email:** [tanushreeponnuswamy2007@gmail.com](mailto:tanushreeponnuswamy2007@gmail.com)
 - **LinkedIn:** [linkedin.com/in/tanushree-ponnuswamy](https://www.linkedin.com/in/tanushree-ponnuswamy)
-- **GitHub:** [github.com/tanushree](https://github.com/tanushree)
+- **GitHub:** [github.com/Tanushree-ponnuswamy](https://github.com/Tanushree-ponnuswamy)
 
 ---
 

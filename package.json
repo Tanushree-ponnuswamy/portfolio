@@ -1,0 +1,20 @@
+{
+  "name": "tanushree-portfolio",
+  "version": "1.0.0",
+  "description": "Tanushree P — 3D Award-Winning Luxury Portfolio",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "portfolio",
+    "3d",
+    "gsap",
+    "luxury"
+  ],
+  "author": "Tanushree P",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

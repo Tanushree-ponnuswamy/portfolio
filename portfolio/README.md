@@ -12,63 +12,57 @@ An award-winning, luxury developer portfolio featuring real-time **60 FPS zero-g
 
 ## ⚡ Quick Start / Run Commands
 
-Choose any of the simple options below to run the portfolio locally:
-
-### Option 1: Node.js (Recommended)
-No external dependencies required! Runs directly using the built-in Node.js HTTP server:
+### Option 1: Node.js (Zero external dependencies)
 ```bash
-# 1. Clone the repository (if not already cloned)
+# Clone the repository
 git clone https://github.com/Tanushree-ponnuswamy/portfolio.git
 cd portfolio
 
-# 2. Start the local server
+# Run the local server
 npm start
 ```
-> 🌐 **Open in browser:** [http://localhost:10000](http://localhost:10000)
+> 🌐 **Live locally at:** [http://localhost:10000](http://localhost:10000)
 
 ---
 
 ### Option 2: Python HTTP Server
-If you prefer Python:
 ```bash
 python -m http.server 5500 --directory portfolio
 ```
-> 🌐 **Open in browser:** [http://localhost:5500](http://localhost:5500)
+> 🌐 **Live locally at:** [http://localhost:5500](http://localhost:5500)
 
 ---
 
-### Option 3: VS Code Live Server / Static File
-Simply open the `portfolio/index.html` file in VS Code, right-click and select **"Open with Live Server"**, or double-click `portfolio/index.html` to open it in any modern web browser.
+### Option 3: VS Code Live Server
+Right-click [portfolio/index.html](file:///d:/portfolio/portfolio/index.html) and click **"Open with Live Server"**, or double-click `portfolio/index.html` to open it in any browser.
 
 ---
 
-## 🚀 Deploying to Render (Cloud Hosting)
+## 🚀 Deploying to Render (Free Cloud Hosting)
 
-This project is pre-configured for **1-click zero-config deployment on Render**.
+This repository is ready for **Render 1-click deployment**:
 
-### Method 1: Web Service (Recommended)
-1. Log in to [dashboard.render.com](https://dashboard.render.com/).
-2. Click **New +** &rarr; **Web Service**.
-3. Connect your repository: `https://github.com/Tanushree-ponnuswamy/portfolio`.
-4. Configure settings:
-   | Setting | Value |
-   | :--- | :--- |
-   | **Name** | `tanushree-portfolio` |
-   | **Runtime / Environment** | `Node` |
-   | **Build Command** | *(Leave blank / empty)* |
-   | **Start Command** | `npm start` (or `node server.js`) |
-   | **Instance Type** | Free |
-5. Click **Deploy Web Service**. Your portfolio will be live at `https://<your-service-name>.onrender.com`!
+### Recommended: Web Service (Node)
+1. Go to [Render Dashboard](https://dashboard.render.com/) and click **New +** &rarr; **Web Service**.
+2. Connect your GitHub repository: `https://github.com/Tanushree-ponnuswamy/portfolio`.
+3. Set the following fields:
+   - **Name**: `tanushree-portfolio`
+   - **Region**: Any (e.g., Singapore or Oregon)
+   - **Branch**: `main`
+   - **Root Directory**: *(Leave blank)*
+   - **Runtime**: `Node`
+   - **Build Command**: *(Leave blank)*
+   - **Start Command**: `npm start`
+   - **Instance Type**: `Free`
+4. Click **Deploy Web Service**.
 
-### Method 2: Static Site (Free Global CDN)
-1. Click **New +** &rarr; **Static Site**.
-2. Connect your repository: `https://github.com/Tanushree-ponnuswamy/portfolio`.
-3. Configure settings:
-   | Setting | Value |
-   | :--- | :--- |
-   | **Name** | `tanushree-portfolio` |
-   | **Build Command** | *(Leave blank / empty)* |
-   | **Publish Directory** | `portfolio` |
+### Alternative: Static Site (CDN)
+1. In Render, click **New +** &rarr; **Static Site**.
+2. Connect repository: `https://github.com/Tanushree-ponnuswamy/portfolio`.
+3. Set the following fields:
+   - **Branch**: `main`
+   - **Build Command**: *(Leave blank)*
+   - **Publish Directory**: `portfolio`
 4. Click **Create Static Site**.
 
 ---
@@ -144,8 +138,9 @@ portfolio/
 ## 📬 Contact & Connect
 
 - **Name:** Tanushree P
-- **Institution:** Bannari Amman Institute of Technology
-- **Degree:** B.Tech Computer Science and Engineering (2024 – 2028)
+- **Degree:** B.Tech in Computer Science and Engineering (2024 – 2028)
+- **Institution:** Bannari Amman Institute of Technology, Sathyamangalam, Tamil Nadu
+- **Location:** Sathyamangalam, Tamil Nadu, India
 - **Email:** [tanushreeponnuswamy2007@gmail.com](mailto:tanushreeponnuswamy2007@gmail.com)
 - **LinkedIn:** [linkedin.com/in/tanushree-ponnuswamy](https://www.linkedin.com/in/tanushree-ponnuswamy)
 - **GitHub:** [github.com/Tanushree-ponnuswamy](https://github.com/Tanushree-ponnuswamy)

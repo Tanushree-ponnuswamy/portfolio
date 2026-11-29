@@ -128,7 +128,7 @@ This project is pre-configured for **1-click deployment on Render**.
 - **Institution:** Bannari Amman Institute of Technology
 - **Degree:** B.Tech Computer Science and Engineering (2024 – 2028)
 - **Email:** [tanushreeponnuswamy2007@gmail.com](mailto:tanushreeponnuswamy2007@gmail.com)
-- **LinkedIn:** [linkedin.com/in/tanushree-p](https://www.linkedin.com/in/tanushree-p)
+- **LinkedIn:** [linkedin.com/in/tanushree-ponnuswamy](https://www.linkedin.com/in/tanushree-ponnuswamy)
 - **GitHub:** [github.com/tanushree](https://github.com/tanushree)
 
 ---

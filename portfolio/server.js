@@ -2,6 +2,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const { exec } = require('child_process');
+const nodemailer = require('nodemailer');
 
 // Load .env file if present (zero external dependencies)
 ['.env', path.join(__dirname, '.env'), path.join(__dirname, 'portfolio', '.env')].forEach(p => {
@@ -42,9 +43,67 @@ const MIME_TYPES = {
 
 const server = http.createServer((req, res) => {
     res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
     res.setHeader('X-Content-Type-Options', 'nosniff');
 
+    if (req.method === 'OPTIONS') {
+        res.writeHead(204);
+        return res.end();
+    }
+
     let safeUrl = decodeURIComponent(req.url.split('?')[0]);
+
+    if (safeUrl === '/api/contact' && req.method === 'POST') {
+        let raw = '';
+        req.on('data', chunk => {
+            raw += chunk;
+            if (raw.length > 16 * 1024) {
+                res.writeHead(413, { 'Content-Type': 'application/json' });
+                res.end(JSON.stringify({ ok: false, error: 'Payload too large' }));
+                req.destroy();
+            }
+        });
+        req.on('end', async () => {
+            try {
+                const { name, email, message } = JSON.parse(raw || '{}');
+                if (!name || !email || !message) {
+                    res.writeHead(400, { 'Content-Type': 'application/json' });
+                    return res.end(JSON.stringify({ ok: false, error: 'Name, email, and message are required.' }));
+                }
+                const smtpUser = process.env.SMTP_USER || process.env.EMAIL || 'tanushreeponnuswamy2007@gmail.com';
+                const smtpPass = process.env.SMTP_PASS || '';
+                if (!smtpPass) {
+                    res.writeHead(503, { 'Content-Type': 'application/json' });
+                    return res.end(JSON.stringify({ ok: false, error: 'SMTP_PASS is not configured in .env.' }));
+                }
+                const smtpPort = Number(process.env.SMTP_PORT || 465);
+                const transporter = nodemailer.createTransport({
+                    host: process.env.SMTP_HOST || 'smtp.gmail.com',
+                    port: smtpPort,
+                    secure: smtpPort === 465,
+                    auth: { user: smtpUser, pass: smtpPass }
+                });
+                const recipient = process.env.EMAIL || smtpUser;
+                await transporter.sendMail({
+                    from: `"Portfolio Contact" <${smtpUser}>`,
+                    to: recipient,
+                    replyTo: email,
+                    subject: `New Portfolio Message from ${name}`,
+                    text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
+                    html: `<p><strong>Name:</strong> ${String(name).replace(/</g, '&lt;')}</p><p><strong>Email:</strong> ${String(email).replace(/</g, '&lt;')}</p><p><strong>Message:</strong></p><p>${String(message).replace(/</g, '&lt;').replace(/\n/g, '<br/>')}</p>`
+                });
+                res.writeHead(200, { 'Content-Type': 'application/json' });
+                return res.end(JSON.stringify({ ok: true }));
+            } catch (err) {
+                console.error('SMTP send error:', err);
+                res.writeHead(500, { 'Content-Type': 'application/json' });
+                return res.end(JSON.stringify({ ok: false, error: 'Failed to send email via SMTP.' }));
+            }
+        });
+        return;
+    }
+
     if (safeUrl === '/' || safeUrl === '') safeUrl = '/index.html';
 
     const filePath = path.join(ROOT, safeUrl);

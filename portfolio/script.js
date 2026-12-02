@@ -501,13 +501,22 @@
     });
 
     // Hook top navigation pill links: direct page navigation
+    const topNavbar = document.querySelector('.navbar');
     navLinks.forEach((link) => {
         link.addEventListener('click', (e) => {
             e.preventDefault();
             const idx = parseInt(link.getAttribute('data-page'), 10);
             if (!isNaN(idx)) navigateToPage(idx);
+            if (e.detail > 0) link.blur();
         });
     });
+    if (topNavbar) {
+        topNavbar.addEventListener('pointerleave', () => {
+            if (topNavbar.contains(document.activeElement)) {
+                document.activeElement.blur();
+            }
+        });
+    }
 
     // Hero buttons: "Let's Talk" -> 5
     const talkBtn = document.querySelector('.hero-actions a[href="#contact"]');

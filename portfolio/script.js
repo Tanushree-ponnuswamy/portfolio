@@ -635,22 +635,30 @@
 
     const skillOrbitVideo = document.getElementById('skillOrbitVideo');
     const skillsSection = document.getElementById('skills');
+    let skillsZoom = 0;
     let lastSkillsStepAt = 0;
     let lastPageBeforeSkills = 0;
+
+    function setSkillsZoom(level) {
+        skillsZoom = Math.max(0, Math.min(2, level));
+        if (skillsSection) {
+            skillsSection.setAttribute('data-zoom', String(skillsZoom));
+        }
+        window.dispatchEvent(new CustomEvent('portfolio:skillszoom', { detail: { zoom: skillsZoom } }));
+    }
 
     function handleSkillsScroll(dir) {
         if (!skillsSection || currentIndex !== 3) return false;
         const now = performance.now();
-        if (now - lastSkillsStepAt < 450) return true;
-        const isExpanded = skillsSection.classList.contains('is-expanded');
-        if (dir > 0 && !isExpanded) {
+        if (now - lastSkillsStepAt < 420) return true;
+        if (dir > 0 && skillsZoom < 2) {
             lastSkillsStepAt = now;
-            skillsSection.classList.add('is-expanded');
+            setSkillsZoom(skillsZoom + 1);
             return true;
         }
-        if (dir < 0 && isExpanded) {
+        if (dir < 0 && skillsZoom > 0) {
             lastSkillsStepAt = now;
-            skillsSection.classList.remove('is-expanded');
+            setSkillsZoom(skillsZoom - 1);
             return true;
         }
         return false;
@@ -672,12 +680,10 @@
         if (targetIdx === 2) setTimeout(() => window.__refreshProjectsStack?.(), 120);
         if (targetIdx === 3) {
             setTimeout(() => replaySectionAnimation('skills'), 180);
-            if (skillsSection) {
-                skillsSection.classList.toggle('is-expanded', lastPageBeforeSkills > 3);
-            }
+            setSkillsZoom(lastPageBeforeSkills > 3 ? 2 : 0);
             if (skillOrbitVideo) {
                 skillOrbitVideo.currentTime = 0;
-                skillOrbitVideo.play().catch(() => {});
+                skillOrbitVideo.play().catch(() => { });
             }
         } else {
             if (skillOrbitVideo) skillOrbitVideo.pause();
@@ -826,6 +832,7 @@
         let activeMascotTl = null;
         let currentMascotX = -120;
         let currentMascotY = 0;
+        let mascotHiddenForSkillsZoom = false;
 
         function getBottomStagePos() {
             const w = mascotEl.offsetWidth || 96;
@@ -854,14 +861,98 @@
             }
         }
 
+        function walkMascotOffRight() {
+            if (mascotHiddenForSkillsZoom) return;
+            mascotHiddenForSkillsZoom = true;
+            hideMascotBubble();
+            if (activeMascotTl) activeMascotTl.kill();
+
+            if (!window.gsap || prefersReduced) {
+                mascotEl.classList.remove('is-shown', 'is-moving');
+                return;
+            }
+
+            const target = getBottomStagePos();
+            const exitX = window.innerWidth + 24;
+            mascotEl.classList.add('is-shown', 'is-moving');
+            setMascotSprite('walk', false);
+
+            activeMascotTl = gsap.to(mascotEl, {
+                x: exitX,
+                y: target.y,
+                scaleX: 1,
+                scaleY: 1,
+                duration: 0.65,
+                ease: 'power1.in',
+                onComplete: () => {
+                    mascotEl.classList.remove('is-shown', 'is-moving');
+                    currentMascotX = exitX;
+                    currentMascotY = target.y;
+                }
+            });
+        }
+
+        function walkMascotBackFromRight(pageIdx) {
+            mascotHiddenForSkillsZoom = false;
+            hideMascotBubble();
+            if (activeMascotTl) activeMascotTl.kill();
+
+            const target = getBottomStagePos();
+            mascotEl.classList.add('is-shown');
+            setMascotSprite('walk', false);
+
+            if (!window.gsap || prefersReduced) {
+                placeMascotImmediate(target);
+                const expr = SECTION_EXPRESSIONS[pageIdx];
+                if (expr) setMascotSprite(expr, false);
+                showMascotBubble(pageIdx);
+                return;
+            }
+
+            mascotEl.classList.add('is-moving');
+            const startX = Math.max(window.innerWidth + 16, currentMascotX);
+            const tl = gsap.timeline({
+                onComplete: () => {
+                    mascotEl.classList.remove('is-moving');
+                    currentMascotX = target.x;
+                    currentMascotY = target.y;
+                    const expr = SECTION_EXPRESSIONS[pageIdx];
+                    if (expr) setMascotSprite(expr, true);
+                    showMascotBubble(pageIdx);
+                }
+            });
+
+            tl.fromTo(
+                mascotEl,
+                { x: startX, y: target.y, scaleX: 1, scaleY: 1, rotation: 0 },
+                { x: target.x, y: target.y, scaleX: 1, scaleY: 1, duration: 0.75, ease: 'power1.out' }
+            );
+
+            activeMascotTl = tl;
+        }
+
         function moveMascotToPage(nextIdx, prevIdx) {
             hideMascotBubble();
             if (activeMascotTl) activeMascotTl.kill();
 
             if (nextIdx === 0) {
+                mascotHiddenForSkillsZoom = false;
                 mascotEl.classList.remove('is-shown', 'is-moving');
                 return;
             }
+
+            if (nextIdx === 3 && skillsZoom > 0) {
+                if (prevIdx !== 0 && mascotEl.classList.contains('is-shown')) {
+                    walkMascotOffRight();
+                } else {
+                    mascotHiddenForSkillsZoom = true;
+                    mascotEl.classList.remove('is-shown', 'is-moving');
+                }
+                return;
+            }
+
+            const wasHiddenForSkills = mascotHiddenForSkillsZoom;
+            mascotHiddenForSkillsZoom = false;
 
             const target = getBottomStagePos();
             const w = mascotEl.offsetWidth || 96;
@@ -878,8 +969,10 @@
 
             mascotEl.classList.add('is-moving');
             // From Intro (0) -> About (1): walk all the way from left edge to right side
-            const startX = prevIdx === 0 ? -w - 20 : Math.max(16, target.x - 110);
-            const walkDur = prevIdx === 0 ? 1.45 : 0.9;
+            const startX = wasHiddenForSkills
+                ? Math.max(window.innerWidth + 16, currentMascotX)
+                : (prevIdx === 0 ? -w - 20 : Math.max(16, target.x - 110));
+            const walkDur = prevIdx === 0 ? 1.45 : (wasHiddenForSkills ? 0.75 : 0.9);
 
             const tl = gsap.timeline({
                 onComplete: () => {
@@ -909,8 +1002,18 @@
             moveMascotToPage(nextIdx, prevIdx);
         });
 
+        window.addEventListener('portfolio:skillszoom', (e) => {
+            if (mascotPage !== 3) return;
+            const zoom = e.detail?.zoom ?? 0;
+            if (zoom > 0) {
+                walkMascotOffRight();
+            } else if (mascotHiddenForSkillsZoom) {
+                walkMascotBackFromRight(3);
+            }
+        });
+
         window.addEventListener('resize', () => {
-            if (mascotPage > 0 && !mascotEl.classList.contains('is-moving')) {
+            if (mascotPage > 0 && !mascotHiddenForSkillsZoom && !mascotEl.classList.contains('is-moving')) {
                 placeMascotImmediate(getBottomStagePos());
                 showMascotBubble(mascotPage);
             }

@@ -574,20 +574,27 @@
         }
 
         #skills {
-            transition: padding 0.65s var(--ease-out-expo);
+            padding: 0 6vw;
         }
 
         #skills .container {
-            transition: max-width 0.65s var(--ease-out-expo), width 0.65s var(--ease-out-expo);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            max-width: 100vw;
+            width: 100%;
         }
 
         #skills .section-header {
-            max-height: 140px;
-            transition:
-                opacity 0.5s ease,
-                transform 0.55s var(--ease-out-expo),
-                max-height 0.55s var(--ease-out-expo),
-                margin-bottom 0.55s var(--ease-out-expo);
+            position: absolute;
+            top: 4.8rem;
+            left: 0;
+            z-index: 5;
+            margin-bottom: 0 !important;
+            transition: opacity 0.45s ease;
         }
 
         .skill-orbit-stage {
@@ -596,44 +603,34 @@
             justify-content: center;
             width: 100%;
             background: #000000;
+            overflow: visible;
         }
 
         .skill-orbit-video {
             display: block;
-            width: min(1140px, 95vw);
+            width: min(1080px, 92vw);
             max-height: 76vh;
             object-fit: contain;
             background: #000000;
             mix-blend-mode: lighten;
             pointer-events: none;
-            transition:
-                width 0.7s var(--ease-out-expo),
-                max-height 0.7s var(--ease-out-expo),
-                height 0.7s var(--ease-out-expo);
+            transform: scale(1);
+            transform-origin: center center;
+            transition: transform 0.75s var(--ease-out-expo);
         }
 
-        #skills.is-expanded {
-            padding: 0;
-        }
-
-        #skills.is-expanded .container {
-            max-width: 100vw;
-            width: 100vw;
-        }
-
-        #skills.is-expanded .section-header {
+        #skills[data-zoom="1"] .section-header,
+        #skills[data-zoom="2"] .section-header {
             opacity: 0;
-            max-height: 0;
-            margin-bottom: 0 !important;
-            transform: translateY(-18px);
-            overflow: hidden;
             pointer-events: none;
         }
 
-        #skills.is-expanded .skill-orbit-video {
-            width: 100vw;
-            max-height: 100vh;
-            height: 100vh;
+        #skills[data-zoom="1"] .skill-orbit-video {
+            transform: scale(1.18);
+        }
+
+        #skills[data-zoom="2"] .skill-orbit-video {
+            transform: scale(1.38);
         }
 
         .container {

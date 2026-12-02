@@ -429,6 +429,7 @@
             const dir = wheelAccumulator > 0 ? 1 : -1;
             wheelAccumulator = 0;
             if (currentIndex === 2 && handleProjectsScroll(dir)) return;
+            if (currentIndex === 3 && handleSkillsScroll(dir)) return;
             if (currentIndex === 4 && window.__stepCertCarousel?.(dir)) return;
             if (dir > 0) {
                 const isWrap = currentIndex === pages.length - 1;
@@ -457,6 +458,7 @@
         if (Math.abs(deltaY) > TOUCH_THRESHOLD) {
             const dir = deltaY > 0 ? 1 : -1;
             if (currentIndex === 2 && handleProjectsScroll(dir)) return;
+            if (currentIndex === 3 && handleSkillsScroll(dir)) return;
             if (currentIndex === 4 && window.__stepCertCarousel?.(dir)) return;
             if (dir > 0) {
                 const isWrap = currentIndex === pages.length - 1;
@@ -475,12 +477,14 @@
         if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
             e.preventDefault();
             if (currentIndex === 2 && handleProjectsScroll(120)) return;
+            if (currentIndex === 3 && handleSkillsScroll(1)) return;
             if (currentIndex === 4 && window.__stepCertCarousel?.(1)) return;
             const isWrap = currentIndex === pages.length - 1;
             navigateToPage(isWrap ? 0 : currentIndex + 1, isWrap);
         } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
             e.preventDefault();
             if (currentIndex === 2 && handleProjectsScroll(-120)) return;
+            if (currentIndex === 3 && handleSkillsScroll(-1)) return;
             if (currentIndex === 4 && window.__stepCertCarousel?.(-1)) return;
             navigateToPage(currentIndex - 1);
         } else if (e.key === 'Home') {
@@ -629,6 +633,29 @@
         el.classList.add('is-animated');
     }
 
+    const skillOrbitVideo = document.getElementById('skillOrbitVideo');
+    const skillsSection = document.getElementById('skills');
+    let lastSkillsStepAt = 0;
+    let lastPageBeforeSkills = 0;
+
+    function handleSkillsScroll(dir) {
+        if (!skillsSection || currentIndex !== 3) return false;
+        const now = performance.now();
+        if (now - lastSkillsStepAt < 450) return true;
+        const isExpanded = skillsSection.classList.contains('is-expanded');
+        if (dir > 0 && !isExpanded) {
+            lastSkillsStepAt = now;
+            skillsSection.classList.add('is-expanded');
+            return true;
+        }
+        if (dir < 0 && isExpanded) {
+            lastSkillsStepAt = now;
+            skillsSection.classList.remove('is-expanded');
+            return true;
+        }
+        return false;
+    }
+
     window.addEventListener('portfolio:pagechange', (e) => {
         const targetIdx = e.detail?.index;
         if (targetIdx === 1) {
@@ -643,7 +670,19 @@
             aboutMagicQuote.classList.remove('is-magic-reset');
         }
         if (targetIdx === 2) setTimeout(() => window.__refreshProjectsStack?.(), 120);
-        if (targetIdx === 3) setTimeout(() => replaySectionAnimation('skills'), 180);
+        if (targetIdx === 3) {
+            setTimeout(() => replaySectionAnimation('skills'), 180);
+            if (skillsSection) {
+                skillsSection.classList.toggle('is-expanded', lastPageBeforeSkills > 3);
+            }
+            if (skillOrbitVideo) {
+                skillOrbitVideo.currentTime = 0;
+                skillOrbitVideo.play().catch(() => {});
+            }
+        } else {
+            if (skillOrbitVideo) skillOrbitVideo.pause();
+            if (typeof targetIdx === 'number') lastPageBeforeSkills = targetIdx;
+        }
         if (targetIdx === 4) setTimeout(() => replaySectionAnimation('certificates'), 180);
     });
 

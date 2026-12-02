@@ -573,6 +573,69 @@
             display: none;
         }
 
+        #skills {
+            transition: padding 0.65s var(--ease-out-expo);
+        }
+
+        #skills .container {
+            transition: max-width 0.65s var(--ease-out-expo), width 0.65s var(--ease-out-expo);
+        }
+
+        #skills .section-header {
+            max-height: 140px;
+            transition:
+                opacity 0.5s ease,
+                transform 0.55s var(--ease-out-expo),
+                max-height 0.55s var(--ease-out-expo),
+                margin-bottom 0.55s var(--ease-out-expo);
+        }
+
+        .skill-orbit-stage {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            background: #000000;
+        }
+
+        .skill-orbit-video {
+            display: block;
+            width: min(1140px, 95vw);
+            max-height: 76vh;
+            object-fit: contain;
+            background: #000000;
+            mix-blend-mode: lighten;
+            pointer-events: none;
+            transition:
+                width 0.7s var(--ease-out-expo),
+                max-height 0.7s var(--ease-out-expo),
+                height 0.7s var(--ease-out-expo);
+        }
+
+        #skills.is-expanded {
+            padding: 0;
+        }
+
+        #skills.is-expanded .container {
+            max-width: 100vw;
+            width: 100vw;
+        }
+
+        #skills.is-expanded .section-header {
+            opacity: 0;
+            max-height: 0;
+            margin-bottom: 0 !important;
+            transform: translateY(-18px);
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        #skills.is-expanded .skill-orbit-video {
+            width: 100vw;
+            max-height: 100vh;
+            height: 100vh;
+        }
+
         .container {
             position: relative;
             z-index: 2;
@@ -1752,93 +1815,14 @@
             <div class="scroll-page" data-page="3" data-label="Skills" style="display:none; opacity:0;">
                 <section id="skills" class="section">
                     <div class="container">
-                        <div class="section-header">
+                        <div class="section-header" style="margin-bottom: 1rem;">
                             <p class="section-eyebrow">Technical Stack</p>
                             <h2 class="section-title">Skills &amp; Architecture</h2>
                         </div>
 
-                        <!-- Bento-Grid Architecture Dock with Devicons & Tiers -->
-                        <div class="skills-bento-grid">
-                            <div class="skill-cluster skill-cluster--wide">
-                                <div class="cluster-header">
-                                    <div class="cluster-icon"><i class="fas fa-brain"></i></div>
-                                    <div class="cluster-title">Artificial Intelligence &amp; ML</div>
-                                    <span class="tier-badge tier-badge--core">Core</span>
-                                </div>
-                                <div class="cluster-pills">
-                                    <span class="cluster-pill"><i class="devicon-python-plain colored"></i> Llama 3 /
-                                        Mistral</span>
-                                    <span class="cluster-pill"><span class="cluster-pill-dot"></span>RAG
-                                        Pipelines</span>
-                                    <span class="cluster-pill"><span class="cluster-pill-dot"></span>ChromaDB &amp;
-                                        BGE</span>
-                                    <span class="cluster-pill"><i class="devicon-pytorch-original colored"></i> LSTM
-                                        &amp;
-                                        CNN</span>
-                                    <span class="cluster-pill"><i class="devicon-scikitlearn-plain colored"></i> Random
-                                        Forest</span>
-                                </div>
-                            </div>
-
-                            <div class="skill-cluster">
-                                <div class="cluster-header">
-                                    <div class="cluster-icon"><i class="fas fa-code"></i></div>
-                                    <div class="cluster-title">Languages</div>
-                                    <span class="tier-badge tier-badge--core">Core</span>
-                                </div>
-                                <div class="cluster-pills">
-                                    <span class="cluster-pill"><i class="devicon-python-plain colored"></i>
-                                        Python</span>
-                                    <span class="cluster-pill"><i class="devicon-c-plain colored"></i> C</span>
-                                    <span class="cluster-pill"><i class="devicon-javascript-plain colored"></i>
-                                        JavaScript</span>
-                                    <span class="cluster-pill"><i class="devicon-html5-plain colored"></i> HTML5 /
-                                        CSS3</span>
-                                    <span class="cluster-pill"><i class="devicon-postgresql-plain colored"></i>
-                                        SQL</span>
-                                </div>
-                            </div>
-
-                            <div class="skill-cluster">
-                                <div class="cluster-header">
-                                    <div class="cluster-icon"><i class="fas fa-layer-group"></i></div>
-                                    <div class="cluster-title">Backend &amp; Data</div>
-                                    <span class="tier-badge">Familiar</span>
-                                </div>
-                                <div class="cluster-pills">
-                                    <span class="cluster-pill"><i class="devicon-fastapi-plain colored"></i>
-                                        FastAPI</span>
-                                    <span class="cluster-pill"><i class="devicon-nodejs-plain colored"></i>
-                                        Node.js</span>
-                                    <span class="cluster-pill"><i class="devicon-flask-original"></i> Flask</span>
-                                    <span class="cluster-pill"><span class="cluster-pill-dot"></span>EJS
-                                        Templating</span>
-                                    <span class="cluster-pill"><i class="devicon-streamlit-plain colored"></i>
-                                        Streamlit</span>
-                                    <span class="cluster-pill"><i class="devicon-postgresql-plain colored"></i>
-                                        PostgreSQL</span>
-                                    <span class="cluster-pill"><i class="devicon-mysql-plain colored"></i> MySQL</span>
-                                    <span class="cluster-pill"><i class="devicon-firebase-plain colored"></i>
-                                        Firebase</span>
-                                </div>
-                            </div>
-
-                            <div class="skill-cluster skill-cluster--wide">
-                                <div class="cluster-header">
-                                    <div class="cluster-icon"><i class="fas fa-cloud"></i></div>
-                                    <div class="cluster-title">Tools, Cloud &amp; Platforms</div>
-                                    <span class="tier-badge tier-badge--core">Core</span>
-                                </div>
-                                <div class="cluster-pills">
-                                    <span class="cluster-pill"><i class="devicon-azure-plain colored"></i> Microsoft
-                                        Azure</span>
-                                    <span class="cluster-pill"><i class="devicon-git-plain colored"></i> Git &amp;
-                                        GitHub</span>
-                                    <span class="cluster-pill"><i class="devicon-vscode-plain colored"></i> VS
-                                        Code</span>
-                                    <span class="cluster-pill"><i class="devicon-figma-plain colored"></i> Figma</span>
-                                </div>
-                            </div>
+                        <div class="skill-orbit-stage">
+                            <video id="skillOrbitVideo" class="skill-orbit-video" src="assets/skill-orbit.mp4" autoplay
+                                loop muted playsinline preload="metadata" aria-label="3D Skill Orbit Animation"></video>
                         </div>
                     </div>
                 </section>

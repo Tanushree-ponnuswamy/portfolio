@@ -1,4 +1,4 @@
-# Tanushree P — Noir 3D Interactive Portfolio
+# Tanushree — Noir 3D Interactive Portfolio
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-portfolio--6kkr.onrender.com-46E3B7?style=for-the-badge&logo=render&logoColor=white)](https://portfolio-6kkr.onrender.com)
 [![GSAP 3](https://img.shields.io/badge/Animation-GSAP%203D-88CE02?style=for-the-badge&logo=greensock&logoColor=white)](https://greensock.com/gsap/)

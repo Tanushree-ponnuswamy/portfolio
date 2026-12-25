@@ -543,3 +543,12 @@ All changes applied to `d:\portfolio\portfolio\index.html` and supporting module
 
 ## [v154] — Distinct Mascot Expression for Story vs Contact
 - Updated `MASCOT_IMGS` in `index.html` so `#story` uses `mascot-full-think.png` while `#contact` keeps `mascot-full-heart.png`.
+
+## [v155] — Compact Responsive Layout for All Screens
+- Added compact spacing for shorter desktop viewports (`max-height: 760px`) and mobile/tablet screens (`max-width: 900px`): tighter washi-nav tabs, compact notes/letter padding, and a tucked `56px` mascot on mobile so content never overlaps.
+
+## [v156] — Mobile-First Responsive Breakpoints
+- Switched responsive media queries in `index.html` to mobile-first (`@media (min-width: 901px)` for desktop multi-column grids, centered pages, and `96px` mascot).
+
+## [v157] — Fixed Browser Tab Favicon Path
+- Updated `<link rel="icon">` in `index.html` to `assets/image/favicon.png` so the tab icon loads alongside `Tanushree | Portfolio`.

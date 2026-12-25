@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Tanushree | Portfolio</title>
-  <link rel="icon" type="image/png" href="assets/image/face-icon.png">
+  <link rel="icon" type="image/png" href="assets/image/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -1170,22 +1170,79 @@
       color: var(--ink);
     }
 
-    @media (max-width:900px) {
+    @media (min-width:901px) {
+      .proj-grid {
+        grid-template-columns: repeat(4, 1fr)
+      }
 
-      .cin,
-      .proj-grid,
-      .cols,
+      .cols {
+        grid-template-columns: repeat(3, 1fr)
+      }
+
       .stamps {
-        grid-template-columns: 1fr
+        grid-template-columns: repeat(4, 1fr)
       }
 
       .page {
-        padding: 86px 16px 24px;
-        justify-content: flex-start
+        padding: 62px 24px 24px;
+        justify-content: center
+      }
+
+      .washi-nav {
+        gap: 10px;
+        top: 12px;
+        width: auto
+      }
+
+      .washi-tab {
+        font-size: 1.15rem;
+        padding: 6px 16px 7px
+      }
+
+      .note.n2 {
+        margin-left: 16px
+      }
+
+      #walker {
+        right: 24px;
+        bottom: 18px
+      }
+
+      #mascotMsg {
+        font-size: 1.1rem;
+        padding: 5px 12px
       }
 
       #walker img {
-        width: 68px
+        width: 96px
+      }
+    }
+
+    @media (max-height:760px) and (min-width:901px) {
+      .page {
+        padding: 58px 20px 16px
+      }
+
+      .sec-title {
+        font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+        margin-bottom: 10px
+      }
+
+      .sec-sub {
+        margin-bottom: 14px
+      }
+
+      .note {
+        padding: 15px 22px
+      }
+
+      .shelf-wrap {
+        margin: 2px 0 14px
+      }
+
+      .letter {
+        padding: 16px 26px;
+        line-height: 26px
       }
     }
   </style>

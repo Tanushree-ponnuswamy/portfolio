@@ -558,3 +558,6 @@ All changes applied to `d:\portfolio\portfolio\index.html` and supporting module
 
 ## [v159] — Added Spacing Between My Story Cards
 - Changed `.note + .note` from `margin-top: -12px` to `margin-top: 14px` in `index.html` for clean spacing between the 3 story cards.
+
+## [v160] — Updated Cover Page Background (`cover-bg.jpg?v=160`)
+- Generated a new 16:9 warm vintage scrapbook background (`assets/image/cover-bg.jpg`) with pressed wildflowers, golden autumn leaves, and vintage open-book corners, and bumped the cache-buster to `?v=160`.

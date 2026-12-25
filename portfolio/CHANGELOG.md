@@ -552,3 +552,6 @@ All changes applied to `d:\portfolio\portfolio\index.html` and supporting module
 
 ## [v157] — Fixed Browser Tab Favicon Path
 - Updated `<link rel="icon">` in `index.html` to `assets/image/favicon.png` so the tab icon loads alongside `Tanushree | Portfolio`.
+
+## [v158] — Cache-Busted Background Images & Parchment Fallback
+- Added `?v=158` cache-busting query strings and `#ead8b4` parchment fallback to all `.bgi` background images in `index.html` so deployed CDN/browser caches load the latest `cover-bg.jpg` and section backgrounds immediately.

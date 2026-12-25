@@ -561,3 +561,22 @@ All changes applied to `d:\portfolio\portfolio\index.html` and supporting module
 
 ## [v160] — Updated Cover Page Background (`cover-bg.jpg?v=160`)
 - Generated a new 16:9 warm vintage scrapbook background (`assets/image/cover-bg.jpg`) with pressed wildflowers, golden autumn leaves, and vintage open-book corners, and bumped the cache-buster to `?v=160`.
+
+## [v161] — Elevated Cover Page Elegance
+- Added a delicate double-hairline gold bookplate frame (`#cover::before`) around the Cover page.
+- Enlarged `#cover .intro-scrap h1` (`clamp(2.8rem, 5.5vw, 4rem)`) with warm shadow, refined `.eyebrow` spacing, and added `1px solid #c9a66b` hairline borders to the Cover buttons.
+
+## [v162] — New Rose Garland & Pocket Watch Cover Background (`cover-bg.jpg?v=162`)
+- Generated a new 16:9 warm vintage scrapbook background (`assets/image/cover-bg.jpg`) with vintage rose garlands, dried eucalyptus, a porcelain teacup, and an antique pocket watch, and bumped the cache-buster to `?v=162`.
+
+## [v163] — Strict Manual-Only Scroll Guard
+- Added a `180ms` `wheelAcc` decay timer, `Math.abs(e.deltaY) >= 12` inertia filter, and raised the wheel threshold to `90` so pages only turn on deliberate manual scroll.
+
+## [v164] — Crisp Cover Background Matching Other Pages
+- Removed the radial-gradient wash from `#cover .bgi` so `cover-bg.jpg` renders crisply at full contrast, matching `#story`, `#projects`, `#skills`, `#badges`, and `#contact`.
+
+## [v163] — Strict Manual-Only Scroll Guard
+- Added a `180ms` `wheelAcc` decay timer, `Math.abs(e.deltaY) >= 12` inertia filter, and raised the wheel threshold to `90` so pages only turn on deliberate manual scroll.
+
+## [v164] — Crisp Cover Background Matching Other Pages
+- Removed the radial-gradient wash from `#cover .bgi` so `cover-bg.jpg` renders crisply at full contrast, matching `#story`, `#projects`, `#skills`, `#badges`, and `#contact`.

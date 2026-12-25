@@ -78,10 +78,31 @@
         return a + diff * t;
     };
 
+    const getBox = () => {
+        const stage = canvas.closest('.hero-3d-stage');
+        if (stage) {
+            return {
+                w: Math.max(240, stage.clientWidth || 340),
+                h: Math.max(320, stage.clientHeight || 460),
+                isCard: true
+            };
+        }
+        const host = canvas.closest('.id-photo');
+        if (host) {
+            return {
+                w: Math.max(180, host.clientWidth || 260),
+                h: Math.max(220, host.clientHeight || 310),
+                isCard: true
+            };
+        }
+        return { w: window.innerWidth, h: window.innerHeight, isCard: false };
+    };
+
     const resize = () => {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.floor(window.innerWidth * dpr);
-        canvas.height = Math.floor(window.innerHeight * dpr);
+        const { w, h } = getBox();
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     resize();
@@ -103,26 +124,25 @@
 
         if (document.hidden || window.__activePortfolioPage !== 0 || !centerReady) return;
 
-        const vw = window.innerWidth;
-        const vh = window.innerHeight;
+        const { w: vw, h: vh, isCard } = getBox();
 
-        ctx.fillStyle = BG_HEX;
-        ctx.fillRect(0, 0, vw, vh);
+        ctx.clearRect(0, 0, vw, vh);
 
-        // Object-fit: cover across full viewport
+        // Object-fit: cover across container
         const scale = Math.max(vw / centerImg.width, vh / centerImg.height);
         const drawW = centerImg.width * scale;
         const drawH = centerImg.height * scale;
         const drawX = (vw - drawW) * 0.5;
-        const drawY = (vh - drawH) * 0.5;
+        const drawY = (vh - drawH) * (isCard ? 0.18 : 0.5);
 
-        const faceX = drawX + drawW * FACE_CENTER.x;
-        const faceY = drawY + drawH * FACE_CENTER.y;
+        const rect = isCard ? canvas.getBoundingClientRect() : { left: 0, top: 0 };
+        const faceX = rect.left + drawX + drawW * FACE_CENTER.x;
+        const faceY = rect.top + drawY + drawH * FACE_CENTER.y;
 
         const dx = mouseX - faceX;
         const dy = mouseY - faceY;
         const dist = Math.hypot(dx, dy);
-        const deadzone = Math.min(vw, vh) * 0.12;
+        const deadzone = isCard ? 28 : Math.min(vw, vh) * 0.12;
 
         let activeImg = centerImg;
         if (hasPointerMoved && dist >= deadzone) {
@@ -136,9 +156,44 @@
             }
         }
 
-        // Draw EXACTLY ONE crisp frame at 100% opacity (zero ghosting)
+        // Key out neutral backdrop once per frame and cache on offscreen canvas
+        if (!window.__keyedHeroFrames) window.__keyedHeroFrames = new WeakMap();
+        let drawSource = activeImg;
+        if (activeImg && activeImg.width && activeImg.height) {
+            let cached = window.__keyedHeroFrames.get(activeImg);
+            if (!cached) {
+                const off = document.createElement('canvas');
+                off.width = activeImg.width;
+                off.height = activeImg.height;
+                const octx = off.getContext('2d', { willReadFrequently: true });
+                octx.drawImage(activeImg, 0, 0);
+                try {
+                    const imgData = octx.getImageData(0, 0, off.width, off.height);
+                    const d = imgData.data;
+                    const bgR = d[0], bgG = d[1], bgB = d[2];
+                    for (let i = 0; i < d.length; i += 4) {
+                        const r = d[i], g = d[i + 1], b = d[i + 2];
+                        const dist = Math.abs(r - bgR) + Math.abs(g - bgG) + Math.abs(b - bgB);
+                        const sat = Math.max(r, g, b) - Math.min(r, g, b);
+                        if (dist < 42 && sat < 24) {
+                            d[i + 3] = 0;
+                        } else if (dist < 72 && sat < 30) {
+                            d[i + 3] = Math.round(((dist - 42) / 30) * 255);
+                        }
+                    }
+                    octx.putImageData(imgData, 0, 0);
+                } catch (_) {
+                    // Fallback if canvas is tainted on file://
+                }
+                window.__keyedHeroFrames.set(activeImg, off);
+                cached = off;
+            }
+            drawSource = cached;
+        }
+
+        // Draw EXACTLY ONE crisp transparent-background frame
         ctx.globalAlpha = 1;
-        ctx.drawImage(activeImg, drawX, drawY, drawW, drawH);
+        ctx.drawImage(drawSource, drawX, drawY, drawW, drawH);
     }
 
     requestAnimationFrame(render);
@@ -725,7 +780,7 @@
             if (contactSubmitBtn) contactSubmitBtn.disabled = true;
             if (btnText) btnText.textContent = 'Sending...';
             if (contactFormStatus) {
-                contactFormStatus.style.color = '#A1A1AA';
+                contactFormStatus.style.color = '#646875';
                 contactFormStatus.textContent = 'Delivering your message...';
             }
 
@@ -741,7 +796,7 @@
                 const data = await res.json().catch(() => ({}));
                 if (res.ok && data.ok) {
                     if (contactFormStatus) {
-                        contactFormStatus.style.color = '#FFFFFF';
+                        contactFormStatus.style.color = '#1E1D1B';
                         contactFormStatus.textContent = 'Message sent! Thank you for reaching out.';
                     }
                     contactForm.reset();
@@ -750,7 +805,7 @@
                 }
             } catch (err) {
                 if (contactFormStatus) {
-                    contactFormStatus.style.color = '#FCA5A5';
+                    contactFormStatus.style.color = '#B91C1C';
                     contactFormStatus.textContent = err.message && err.message.includes('SMTP_PASS')
                         ? 'SMTP_PASS is not set in .env yet. Add your Gmail App Password to send via SMTP.'
                         : 'Could not send right now. Please email tanushreeponnuswamy2007@gmail.com directly.';

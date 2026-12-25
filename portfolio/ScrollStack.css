@@ -1,6 +1,6 @@
 /* ============================================
-   SCROLL STACK — MONOCHROME NOIR CARDS
-   Premium Black (#121214) & White (#FAFAFA) editorial stack
+   SCROLL STACK — LIGHT LUXURY ALABASTER CARDS
+   Alabaster (#FFFFFF / #FBF9F5), Champagne (#D8CBB8), Slate (#646875) & Charcoal Ink (#1E1D1B)
    ============================================ */
 
 .scroll-stack {
@@ -41,18 +41,18 @@
   border-radius: 26px 6px 26px 26px;
   background: linear-gradient(
     145deg,
-    rgba(28, 28, 34, 0.88) 0%,
-    rgba(10, 10, 12, 0.94) 55%,
-    rgba(20, 20, 25, 0.88) 100%
+    #FFFFFF 0%,
+    #FBF9F5 58%,
+    #F3EFE7 100%
   );
-  backdrop-filter: blur(22px) saturate(140%);
-  -webkit-backdrop-filter: blur(22px) saturate(140%);
-  color: #FAFAFA;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(22px) saturate(120%);
+  -webkit-backdrop-filter: blur(22px) saturate(120%);
+  color: #1E1D1B;
+  border: 1px solid rgba(30, 29, 27, 0.12);
   box-shadow:
-    0 26px 60px rgba(0, 0, 0, 0.72),
-    inset 0 1px 0 rgba(255, 255, 255, 0.24),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+    0 20px 48px rgba(30, 29, 27, 0.07),
+    inset 0 0 0 1px rgba(216, 203, 184, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
   transform-origin: 50% 0;
   will-change: transform;
   display: flex;
@@ -70,8 +70,8 @@
   left: 0;
   width: 3px;
   border-radius: 0 4px 4px 0;
-  background: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.14) 100%);
-  box-shadow: 0 0 14px rgba(255, 255, 255, 0.35);
+  background: linear-gradient(180deg, #2F2D2A 0%, #C4B39B 55%, #D8CBB8 100%);
+  box-shadow: 0 0 10px rgba(196, 179, 155, 0.3);
   pointer-events: none;
 }
 
@@ -82,26 +82,27 @@
   right: -12%;
   width: 240px;
   height: 240px;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.09) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(216, 203, 184, 0.28) 0%, transparent 70%);
   pointer-events: none;
 }
 
 .scroll-stack__slot:first-child .scroll-stack-card {
-  border-color: rgba(255, 255, 255, 0.32);
+  border-color: rgba(30, 29, 27, 0.18);
 }
 
 .scroll-stack-card:hover {
-  border-color: rgba(255, 255, 255, 0.52);
+  border-color: #C4B39B;
   box-shadow:
-    0 32px 72px rgba(0, 0, 0, 0.85),
-    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+    0 26px 56px rgba(30, 29, 27, 0.11),
+    inset 0 0 0 1px rgba(196, 179, 155, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 .scroll-stack-card__shade {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: #000000;
+  background: #E8E2D7;
   opacity: var(--scroll-stack-dim, 0);
   pointer-events: none;
   z-index: 2;
